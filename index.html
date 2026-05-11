@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Assistant Solaire IA – Projet de Stage</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <script src="https://studio.pickaxe.co/api/embed/bundle.js" defer></script>
+  <style>
+    :root {
+      --sun:#F5A623; --gold:#FFD166; --sky:#08111F; --panel:#0D1F35;
+      --card:#0F2540; --accent:#06B6D4; --purple:#8B5CF6;
+      --text:#E8EEF6; --muted:#6B88A8; --radius:16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--sky);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── Fond décoratif ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 40% at 50% -5%, rgba(245,166,35,.15) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 30% at 90% 90%, rgba(139,92,246,.10) 0%, transparent 55%),
+        radial-gradient(ellipse 35% 25% at 5%  80%, rgba(6,182,212,.07)  0%, transparent 55%);
+      pointer-events: none; z-index: 0;
+    }
+    .sun-deco {
+      position: fixed; top: -130px; left: 50%; transform: translateX(-50%);
+      width: 360px; height: 360px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,166,35,.4) 0%, transparent 70%);
+      animation: pulse 6s ease-in-out infinite;
+      pointer-events: none; z-index: 0;
+    }
+    @keyframes pulse { 0%,100%{opacity:.6;transform:translateX(-50%) scale(1)} 50%{opacity:1;transform:translateX(-50%) scale(1.1)} }
+
+    /* ── Header ── */
+    header {
+      position: relative; z-index: 1;
+      text-align: center;
+      padding: 60px 24px 28px;
+      width: 100%; max-width: 860px;
+    }
+    .logo { font-size: 3.2rem; animation: spin 22s linear infinite; display: inline-block; filter: drop-shadow(0 0 18px rgba(245,166,35,.8)); }
+    @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 4vw, 2.8rem);
+      font-weight: 900; margin-top: 16px; line-height: 1.2;
+      background: linear-gradient(135deg, var(--gold), var(--sun), #FF7A00);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .subtitle {
+      margin-top: 10px; color: var(--muted); font-size: .92rem; letter-spacing: .06em;
+    }
+    .divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--sun), var(--purple));
+      border-radius: 99px; margin: 16px auto 0;
+    }
+
+    /* ── Badges projet ── */
+    .badges {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      justify-content: center; margin-top: 22px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: 99px; font-size: .78rem; font-weight: 600; letter-spacing: .05em;
+    }
+    .badge-gold   { background: rgba(245,166,35,.12); border: 1px solid rgba(245,166,35,.3); color: var(--gold); }
+    .badge-cyan   { background: rgba(6,182,212,.12);  border: 1px solid rgba(6,182,212,.3);  color: var(--accent); }
+    .badge-purple { background: rgba(139,92,246,.12); border: 1px solid rgba(139,92,246,.3); color: #C4B5FD; }
+
+    /* ── Description ── */
+    .description {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 860px;
+      padding: 0 20px 20px;
+    }
+    .desc-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .desc-item { display: flex; align-items: flex-start; gap: 12px; }
+    .desc-icon { font-size: 1.6rem; flex-shrink: 0; margin-top: 2px; }
+    .desc-text h4 { font-size: .92rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .desc-text p  { font-size: .82rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── Questions exemples ── */
+    .examples {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 860px;
+      padding: 0 20px 20px;
+    }
+    .examples-title {
+      font-size: .76rem; text-transform: uppercase; letter-spacing: .08em;
+      color: var(--muted); margin-bottom: 12px; text-align: center;
+    }
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+    .ex-card {
+      background: var(--panel);
+      border: 1px solid rgba(139,92,246,.18);
+      border-radius: 10px; padding: 12px 14px;
+      font-size: .83rem; color: #C4B5FD; line-height: 1.5;
+      cursor: default;
+      transition: border-color .2s, transform .2s;
+    }
+    .ex-card:hover { border-color: var(--purple); transform: translateY(-2px); }
+
+    /* ── Chatbot container ── */
+    .chat-section {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 860px;
+      padding: 0 20px 40px;
+      flex: 1;
+    }
+    .chat-wrapper {
+      background: var(--card);
+      border: 1px solid rgba(139,92,246,.25);
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-height: 560px;
+      box-shadow: 0 0 60px rgba(139,92,246,.08);
+    }
+    .chat-header {
+      background: linear-gradient(135deg, rgba(139,92,246,.18), rgba(6,182,212,.10));
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      padding: 14px 20px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .chat-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot-green  { background: #10B981; box-shadow: 0 0 6px #10B981; }
+    .dot-yellow { background: var(--gold); }
+    .dot-red    { background: #EF4444; }
+    .chat-title { font-size: .88rem; font-weight: 600; color: var(--text); margin-left: 6px; }
+    .chat-status { font-size: .75rem; color: #10B981; margin-left: auto; display: flex; align-items: center; gap: 5px; }
+    .chat-status::before { content:''; width:6px; height:6px; border-radius:50%; background:#10B981; animation:blink 1.5s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    #deployment-20d6e9f7-d80c-4b0c-9dd4-5db12ffaf53e {
+      width: 100%;
+      min-height: 500px;
+      display: block;
+    }
+
+    /* ── Footer ── */
+    footer {
+      position: relative; z-index: 1;
+      text-align: center; padding: 18px;
+      color: var(--muted); font-size: .78rem;
+      border-top: 1px solid rgba(255,255,255,.05);
+      width: 100%;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <div class="sun-deco"></div>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="logo">☀️</div>
+    <h1>Assistant Solaire IA</h1>
+    <p class="subtitle">Projet de Stage · Dimensionnement & Prédiction Énergétique</p>
+    <div class="divider"></div>
+    <div class="badges">
+      <span class="badge badge-gold">☀️ Énergie Solaire</span>
+      <span class="badge badge-cyan">🤖 Intelligence Artificielle</span>
+      <span class="badge badge-purple">💬 Chatbot Entraîné</span>
+    </div>
+  </header>
+
+  <!-- ── DESCRIPTION ── -->
+  <div class="description">
+    <div class="desc-card">
+      <div class="desc-item">
+        <div class="desc-icon">📐</div>
+        <div class="desc-text">
+          <h4>Dimensionnement</h4>
+          <p>Posez vos questions sur le calcul du nombre de panneaux, la puissance et la surface nécessaire.</p>
+        </div>
+      </div>
+      <div class="desc-item">
+        <div class="desc-icon">📊</div>
+        <div class="desc-text">
+          <h4>Prédiction Énergétique</h4>
+          <p>L'assistant peut vous aider à estimer la production solaire et les économies sur vos factures.</p>
+        </div>
+      </div>
+      <div class="desc-item">
+        <div class="desc-icon">🔧</div>
+        <div class="desc-text">
+          <h4>Maintenance Prédictive</h4>
+          <p>Questions sur l'O&M, les pannes fréquentes et comment surveiller votre installation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── EXEMPLES ── -->
+  <div class="examples">
+    <div class="examples-title">💡 Exemples de questions à poser</div>
+    <div class="examples-grid">
+      <div class="ex-card">⚡ "Quelle est la différence entre PV monocristallin et polycristallin ?"</div>
+      <div class="ex-card">📐 "Combien de panneaux pour couvrir 300 kWh/mois à Casablanca ?"</div>
+      <div class="ex-card">🚿 "C'est quoi un thermosiphon et comment ça marche ?"</div>
+      <div class="ex-card">💰 "Quel est le retour sur investissement d'une installation solaire au Maroc ?"</div>
+      <div class="ex-card">🌡️ "Pourquoi la chaleur réduit le rendement des panneaux ?"</div>
+      <div class="ex-card">🔧 "Comment détecter une panne sur un panneau solaire ?"</div>
+    </div>
+  </div>
+
+  <!-- ── CHATBOT ── -->
+  <div class="chat-section">
+    <div class="chat-wrapper">
+      <div class="chat-header">
+        <div class="chat-dot dot-red"></div>
+        <div class="chat-dot dot-yellow"></div>
+        <div class="chat-dot dot-green"></div>
+        <span class="chat-title">💬 Assistant Solaire IA</span>
+        <span class="chat-status">En ligne</span>
+      </div>
+      <div id="deployment-20d6e9f7-d80c-4b0c-9dd4-5db12ffaf53e"></div>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    ☀️ Projet de Stage – Dimensionnement & Prédiction Solaire par IA &nbsp;|&nbsp; 2025
+  </footer>
+
+</body>
+</html>
